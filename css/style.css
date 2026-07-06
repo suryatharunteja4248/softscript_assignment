@@ -91,8 +91,9 @@ img{
 
 .hero-content{
     position:absolute;
-    left:45px;
-    bottom:45px;
+    left:10%;
+    top:50%;
+    transform:translateY(-35%);
     z-index:101;
 }
 
@@ -104,6 +105,38 @@ img{
     letter-spacing:2px;
     margin:0;
     text-shadow:0 16px 40px rgba(0,0,0,0.35);
+}
+
+/* About heading inside hero */
+.hero-text h1{
+    font-family: "Barlow Condensed", 'Inter', sans-serif !important;
+    font-weight:700 !important;
+    font-style:normal !important;
+    font-size:42px;
+    line-height:1.2;
+    letter-spacing:0px;
+    color: rgba(255,255,255,0.92);
+    margin:0 0 6px 0;
+    text-transform:none;
+    text-shadow:0 10px 22px rgba(0,0,0,0.28);
+}
+
+.hero-text .hero-sub{
+    color:rgba(255,255,255,0.9);
+    font-size:13px;
+    font-weight:700;
+    letter-spacing:2px;
+    text-transform:uppercase;
+}
+
+@media(max-width:992px){
+    .hero-text h1{ font-size:34px; }
+}
+
+@media(max-width:768px){
+    .hero-content{ left:20px; bottom:25px; }
+    .hero-text h1{ font-size:26px; }
+    .hero-text .hero-sub{ font-size:12px; }
 }
 
 /* =========================
@@ -599,52 +632,40 @@ img{
 
     transition:.3s ease;
     flex:0 0 23%;
-    min-width:220px;
-    scroll-snap-align:center;
-    overflow:visible;
-}
-
-.service-card::before{
-    content:"";
-
-    position:absolute;
-
-    top:-26px;
-    right:14px;
-
-    width:56px;
-    height:56px;
-
-    background:#f6f3eb;
-
-    border-radius:50%;
-
-    z-index:1;
-}
-.service-card:hover{
-    transform:translateY(-5px);
-}
-
-.service-arrow{
-    position:absolute;
-
-    top:-20px;
-    right:22px;
-
-    width:44px;
-    height:44px;
-
-    border-radius:50%;
-
-    background:#d7c447;
-
-    display:flex;
     align-items:center;
     justify-content:center;
 
     font-size:13px;
 
     z-index:3;
+}
+.service-card::before{
+    content:"";
+    position:absolute;
+    top:-2px;
+    right:-8px;
+    width:52px;
+    height:52px;
+    background:#f6f3eb;
+    border-radius:50%;
+    z-index:1;
+}
+.service-arrow{
+    position:absolute;
+    top:8px;
+    right:5px;
+    width:38px;
+    height:38px;
+    border-radius:50%;
+    background:#d7c447;
+    color:#fff;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:16px;
+    font-weight:700;
+    box-shadow:0 6px 12px rgba(0,0,0,0.08);
+    z-index:2;
 }
 .service-image{
     width:120px;
