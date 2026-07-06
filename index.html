@@ -9,6 +9,7 @@
 <link rel="stylesheet" href="css/style.css">
 
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Recoleta:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
@@ -55,6 +56,9 @@
 
     </nav>
 
+    <div class="hero-content">
+    </div>
+
 </section>
 
 <!-- About -->
@@ -78,7 +82,7 @@
             Who We Are
         </span>
 
-        <h2>
+        <h2 class="about-heading">
             Currently we are growing and selling organic food
         </h2>
 
@@ -137,35 +141,40 @@
     </div>
 
 </section>
-<!-- MARQUEE --> 
+<!-- MARQUEE -->
 <!-- MARQUEE -->
 
 <section class="marquee">
 
     <div class="marquee-content">
 
-        Agriculture
-        <span class="star">✱</span>
+        <div class="marquee-group">
+            Agriculture
+            <span class="star">✱</span>
 
-        Farming
-        <span class="star">✱</span>
+            Farming
+            <span class="star">✱</span>
 
-        Organic
-        <span class="star">✱</span>
+            Organic
+            <span class="star">✱</span>
 
-        Vegetables
-        <span class="star">✱</span>
+            Vegetables
+            <span class="star">✱</span>
+        </div>
 
-        Agriculture
-        <span class="star">✱</span>
+        <div class="marquee-group" aria-hidden="true">
+            Agriculture
+            <span class="star">✱</span>
 
-        Farming
-        <span class="star">✱</span>
+            Farming
+            <span class="star">✱</span>
 
-        Organic
-        <span class="star">✱</span>
+            Organic
+            <span class="star">✱</span>
 
-        Vegetables
+            Vegetables
+            <span class="star">✱</span>
+        </div>
 
     </div>
 
@@ -313,8 +322,8 @@
 
             <div class="testimonial-nav">
 
-                <button>&lt;</button>
-                <button>&gt;</button>
+                <button id="testimonial-prev">&lt;</button>
+                <button id="testimonial-next">&gt;</button>
 
             </div>
 
@@ -436,14 +445,12 @@
 
             <div class="cta-item">
                 <div class="cta-icon">☎</div>
-                <span>+1 (212) 255-511</span>
+                <a href="tel:+1212255511" class="cta-phone">+1 (212) 255-511</a>
             </div>
 
             <div class="cta-item">
                 <div class="cta-icon">✉</div>
-                <span>noreply@pbminfotech.com</span>
-            </div>
-
+            <a href="mailto:noreply@pbminfotech.com?subject=Contact%20Agrimo" class="cta-email">noreply@pbminfotech.com</a>
         </div>
 
     </div>
@@ -578,3 +585,8 @@
     >
 
 </footer>
+
+<script src="js/script.js"></script>
+
+</body>
+</html>

@@ -89,6 +89,23 @@ img{
     z-index:100;
 }
 
+.hero-content{
+    position:absolute;
+    left:45px;
+    bottom:45px;
+    z-index:101;
+}
+
+.hero-content h1{
+    color:#ffffff;
+    font-size:54px;
+    font-weight:800;
+    text-transform:uppercase;
+    letter-spacing:2px;
+    margin:0;
+    text-shadow:0 16px 40px rgba(0,0,0,0.35);
+}
+
 /* =========================
    LOGO
 ========================= */
@@ -396,12 +413,16 @@ img{
     color:#666;
 }
 
-.about-right h2{
-    font-size:36px;
-    line-height:1.25;
+.about-right h2,
+.about-heading{
+    font-family:'Recoleta', serif !important;
+    font-size:42px;
+    line-height:1.1;
     color:#495043;
     margin:20px 0;
-    font-weight:700;
+    font-weight:800;
+    letter-spacing:0.5px;
+    text-transform:none;
 }
 
 .about-right > p{
@@ -489,17 +510,32 @@ img{
 }
 
 .marquee-content{
+    display:flex;
+    align-items:center;
+    width:max-content;
+
     font-size:52px;
-
     font-weight:700;
-
-    text-align:center;
-
     letter-spacing:2px;
-
     color:transparent;
-
     -webkit-text-stroke:1px #b9bdb4;
+
+    animation: marquee 18s linear infinite;
+}
+
+.marquee-group{
+    display:flex;
+    align-items:center;
+    gap:2rem;
+}
+
+@keyframes marquee{
+    0%{
+        transform: translateX(0);
+    }
+    100%{
+        transform: translateX(-50%);
+    }
 }
 
 /* GREEN STARS */
@@ -521,7 +557,7 @@ img{
 ========================= */
 
 .services{
-    padding:70px 0 80px;
+    padding:110px 0 80px;
     background:#f6f3eb;
 }
 
@@ -537,11 +573,16 @@ img{
 }
 
 .services-grid{
-    display:grid;
-    grid-template-columns:repeat(4,1fr);
+    display:flex;
     gap:15px;
     max-width:950px;
     margin:0 auto;
+    overflow-x:auto;
+    overflow-y:visible;
+    scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+    padding:18px 0 8px;
+    scroll-snap-type:x mandatory;
 }
 
 .service-card{
@@ -557,6 +598,10 @@ img{
     min-height:200px;
 
     transition:.3s ease;
+    flex:0 0 23%;
+    min-width:220px;
+    scroll-snap-align:center;
+    overflow:visible;
 }
 
 .service-card::before{
@@ -564,11 +609,11 @@ img{
 
     position:absolute;
 
-    top:-12px;
-    right:-12px;
+    top:-26px;
+    right:14px;
 
-    width:48px;
-    height:48px;
+    width:56px;
+    height:56px;
 
     background:#f6f3eb;
 
@@ -583,8 +628,8 @@ img{
 .service-arrow{
     position:absolute;
 
-    top:-15px;
-    right:-15px;
+    top:-20px;
+    right:22px;
 
     width:44px;
     height:44px;
@@ -599,7 +644,7 @@ img{
 
     font-size:13px;
 
-    z-index:2;
+    z-index:3;
 }
 .service-image{
     width:120px;
@@ -759,10 +804,12 @@ img{
 }
 
 .testimonial-grid{
-    display:grid;
-    grid-template-columns:repeat(3,1fr);
-
+    display:flex;
     gap:22px;
+    overflow-x:auto;
+    scroll-behavior:smooth;
+    -webkit-overflow-scrolling:touch;
+    padding-bottom:8px;
 
     max-width:1160px;
     margin:0 auto;
@@ -781,7 +828,21 @@ img{
 
     overflow:hidden;
 
-    transition:.3s ease;
+    transition:transform .3s ease, box-shadow .3s ease;
+    cursor:pointer;
+    flex:0 0 32%;
+    min-width:300px;
+}
+
+.testimonial-card:hover,
+.testimonial-card:focus-within{
+    transform:translateY(-5px);
+    box-shadow:0 24px 40px rgba(0,0,0,0.08);
+}
+
+.testimonial-card:active{
+    transform:translateY(-2px);
+    box-shadow:0 12px 24px rgba(0,0,0,0.06);
 }
 
 .testimonial-card::before{
@@ -963,6 +1024,15 @@ img{
     font-size:13px;
     color:#444;
     font-weight:500;
+}
+
+.cta-item a{
+    color:inherit;
+    text-decoration:none;
+}
+
+.cta-item a:hover{
+    text-decoration:underline;
 }
 
 .cta-icon{
